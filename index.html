@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitlab: Natalia Newton — Sistema de Hipertrofia Glútea 3D</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- PRELOADER (Fitlab Signature Splash) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <p class="preloader__sub">fitlab: personal protocol</p>
+    <h2 class="preloader__title">WHERE PROGRESS<br>FEELS PERSONAL</h2>
+  </div>
+
+  <!-- FLOATING PILL NAVIGATION (Fitlab Pattern) -->
+  <header class="nav">
+    <nav class="nav__content" aria-label="Navegação principal">
+      <a href="#top" class="nav__brand">
+        <span class="nav__brand-word">fitlab:</span>
+        <span class="nav__brand-client">Natalia Newton</span>
+      </a>
+      <div class="nav__pills">
+        <a href="#treinos" class="nav__btn">Treinos <span class="dot-arrow">↓</span></a>
+        <a href="#pilares" class="nav__btn nav__btn--hide-sm">Pilares <span class="dot-arrow">→</span></a>
+        <a href="#ciencia" class="nav__btn nav__btn--brand">3 vs 4 Séries <span class="dot-arrow">→</span></a>
+        <a href="#faq" class="nav__btn nav__btn--dark">FAQ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION (theme-dark — Fitlab Exact Composition) -->
+    <section class="hero theme-dark">
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero__center">
+        <div class="hero__badge">
+          <span class="hero__badge-star">★</span>
+          <span class="hero__badge-score">2+ ANOS</span>
+          <span>· Aluna Intermediária/Avançada · Especialização Glúteo 3D</span>
+        </div>
+
+        <h1 class="display-xl hero__title">NATALIA NEWTON<br>GLÚTEO 3D</h1>
+
+        <p class="hero__subtitle">
+          Sistema de hipertrofia volumosa construído sobre Ressonância Magnética, modelagem de força real e EMG intramuscular — com ênfase cirúrgica no <strong>ventre alto do glúteo máximo</strong> e no <strong>glúteo mínimo</strong>.
+        </p>
+
+        <a href="#treinos" class="fitlab-btn">
+          <span>Abrir planilha interativa de treinos</span>
+          <span class="fitlab-btn__circle" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="container hero__bottom">
+        <button type="button" class="hero__preview-card" data-open-modal="hip_thrust_band">
+          <img class="hero__preview-thumb" src="assets/imagens/01_elevacao_pelvica_barra.jpg" alt="Prévia biomecânica da Elevação Pélvica" />
+          <div class="hero__preview-meta">
+            <span>8 ilustrações técnicas prontas</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <div class="hero__sessions" aria-label="Atalho rápido para os treinos">
+          <a href="#treinos" class="session-pill" data-jump-workout="A">Fitlab A: Encurtamento + Ventre Alto</a>
+          <a href="#treinos" class="session-pill" data-jump-workout="B">Fitlab B: Alongamento + Mínimo</a>
+          <a href="#treinos" class="session-pill" data-jump-workout="C">Fitlab C: Volume 3D</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO / CLIENT PROFILE SECTION (theme-light #dbdbdb) -->
+    <section class="intro theme-light">
+      <div class="container">
+        <div class="intro__top">
+          <div>
+            <p class="intro__kicker">Dossiê da Aluna · Natalia Newton</p>
+            <h2 class="intro__lead">Progresso começa com precisão biomecânica. Volume alto, zero redundância.</h2>
+          </div>
+          <div>
+            <p class="intro__bio">
+              Com <strong>mais de 2 anos de treino regular</strong>, Natalia já superou a fase de ganhos lineares fáceis. Para construir volume expressivo e projeção superior sem gerar fadiga improdutiva, o programa combina <strong>extensão pesada</strong> (alongamento + encurtamento) com <strong>abdução diagonal e estabilização unilateral</strong>.
+            </p>
+            <a href="#ciencia" class="fitlab-btn fitlab-btn--dark">
+              <span>Entender por que 3 séries vencem 4 na base</span>
+              <span class="fitlab-btn__circle" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="client-strip">
+          <div class="client-stat">
+            <span class="client-stat__label">Aluna &amp; Maturidade</span>
+            <div class="client-stat__value">NATALIA</div>
+            <span class="client-stat__sub">2+ anos de consistência · pronta para periodização ondulatória</span>
+          </div>
+          <div class="client-stat client-stat--accent">
+            <span class="client-stat__label">Volume Semanal Alvo</span>
+            <div class="client-stat__value" id="statWeeklySets">34 SÉRIES</div>
+            <span class="client-stat__sub" id="statWeeklyBreakdown">19 extensão + 15 ventre alto/mínimo</span>
+          </div>
+          <div class="client-stat">
+            <span class="client-stat__label">Frequência &amp; Sessão</span>
+            <div class="client-stat__value">3X / SEM</div>
+            <span class="client-stat__sub">Seg · Qua · Sex · 11–12 séries por treino (~50 min)</span>
+          </div>
+          <div class="client-stat">
+            <span class="client-stat__label">Alvos Regionais</span>
+            <div class="client-stat__value">3D FULL</div>
+            <span class="client-stat__sub">GMax Ventre Alto (+10% prox.) + Glúteo Mínimo Ant/Post</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING HUB (INTERACTIVE WORKOUTS A / B / C) -->
+    <section class="training" id="treinos">
+      <div class="container">
+        <div class="training__header">
+          <div>
+            <p class="intro__kicker">Planilha Interativa · Registro de Cargas &amp; Execução</p>
+            <h2 class="display-l">ESTRUTURA DOS TREINOS</h2>
+          </div>
+          <div class="timer-widget" aria-label="Cronômetro de descanso">
+            <span style="font-size:0.78rem;opacity:0.7;">Descanso</span>
+            <span class="timer-widget__display" id="timerDisplay">00:00</span>
+            <button type="button" class="timer-widget__btn" data-timer="75">1m15</button>
+            <button type="button" class="timer-widget__btn" data-timer="120">2m</button>
+            <button type="button" class="timer-widget__btn" data-timer="150">2m30</button>
+            <button type="button" class="timer-widget__btn" data-timer="0">Zerar</button>
+          </div>
+        </div>
+
+        <!-- Mesocycle Phase Switcher (dynamically switches 3 sets -> 4 sets on priority lifts!) -->
+        <div class="phase-bar">
+          <div class="phase-bar__info">
+            <strong id="phaseTitle">Fase 1 — Acumulação Base (Semanas 1 a 3)</strong>
+            <span id="phaseDesc">3 séries cirúrgicas por exercício.</span>
+          </div>
+          <div class="phase-pills" id="phasePills"></div>
+        </div>
+
+        <!-- Workout Tabs -->
+        <div class="session-controls">
+          <div class="session-tabs" id="sessionTabs"></div>
+        </div>
+
+        <!-- Session Progress Banner -->
+        <div class="session-summary" id="sessionSummary"></div>
+
+        <!-- Exercises & Set Logger -->
+        <div class="exercise-list" id="exerciseList"></div>
+      </div>
+    </section>
+
+    <!-- THREE PILLARS SECTION (Fitlab Signature Culture Section) -->
+    <section class="pillars theme-base" id="pilares">
+      <div class="container">
+        <div class="pillars__header">
+          <div>
+            <p class="intro__kicker">A Arquitetura do Glúteo Volumoso</p>
+            <h2 class="display-l">THREE PILLARS<br>ONE MINDSET</h2>
+          </div>
+          <p class="intro__bio" style="margin-bottom:0;">
+            Construímos progresso com precisão científica. Nem agachamento isolado nem elevação pélvica sozinha desenvolvem o glúteo mínimo ou preenchem o ventre alto — é a soma inteligente de três vetores que esculpe volume tridimensional.
+          </p>
+        </div>
+
+        <div class="pillars__grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-card__index">Pilar 01 · Massa Global</div>
+              <h3 class="display-s pillar-card__title">SINERGIA ENCURTAMENTO + ALONGAMENTO</h3>
+              <div class="pillar-card__metric">+9,3% vs +6,0%</div>
+              <p class="pillar-card__text">
+                Combinar pico de carga em extensão total (Elevação Pélvica + Banco 45°) com pico em flexão profunda (Búlgaro + Stiff Unilateral) aumenta em +55% o ganho relativo de espessura do glúteo máximo.
+              </p>
+            </div>
+            <div class="pillar-card__source">Kassiano et al. (2024) · Plotkin et al. (2023) · McCurdy et al. (2021)</div>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-card__index">Pilar 02 · Ventre Alto</div>
+              <h3 class="display-s pillar-card__title">HIPERTROFIA PROXIMAL DIRECIONADA</h3>
+              <div class="pillar-card__metric">+10% CSA PROX.</div>
+              <p class="pillar-card__text">
+                As fibras superiores do glúteo máximo inserem-se no trato iliotibial e atuam como abdutoras e rotadoras externas. A abdução diagonal no cabo e a abdutora inclinada dobram o estímulo no ventre alto comparado à extensão pura.
+              </p>
+            </div>
+            <div class="pillar-card__source">Attarieh, Nunes et al. (2026, JSCR) · de Almeida Paz et al. (2022)</div>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-card__index">Pilar 03 · Glúteo Mínimo</div>
+              <h3 class="display-s pillar-card__title">ESTABILIZAÇÃO &amp; FORÇA REAL</h3>
+              <div class="pillar-card__metric">267–389 N</div>
+              <p class="pillar-card__text">
+                Subdividido em fibras anteriores e posteriores independentes, o glúteo mínimo exige carga unilateral contralateral (Stiff Unilateral), abdução cruzando a linha média e elevação pélvica unilateral nivelada.
+              </p>
+            </div>
+            <div class="pillar-card__source">Collings et al. (2023, MSSE) · Semciw &amp; Ganderton (Fine-Wire EMG)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCIENCE, 3 vs 4 SETS & PERIODIZATION SHOWCASE (Fitlab App Tabs Pattern) -->
+    <section class="showcase theme-dark" id="ciencia">
+      <div class="container">
+        <div class="showcase__header">
+          <div>
+            <p class="intro__kicker" style="color:var(--swatch-bronze);">Ciência Aplicada · Aluna Intermediária/Avançada (2+ Anos)</p>
+            <h2 class="display-l">POR QUE 3 SÉRIES<br>EM VEZ DE 4?</h2>
+          </div>
+          <p style="max-width:46ch;color:rgba(219,219,219,0.78);margin:0;">
+            A resposta honesta para a Natalia Newton: 3 séries não são "menos treino" — são a engenharia que permite <strong>maior carga útil, 3x/semana sem lixo metabólico</strong> e reserva de progressão para o pico do mesociclo.
+          </p>
+        </div>
+
+        <div class="showcase__tabs" role="tablist">
+          <button type="button" class="showcase-tab is-active" data-tab="sets">3 vs 4 Séries (Natalia · 2+ anos)</button>
+          <button type="button" class="showcase-tab" data-tab="meso">Mesociclo de 10 Semanas</button>
+          <button type="button" class="showcase-tab" data-tab="warmup">Aquecimento &amp; Nutrição</button>
+          <button type="button" class="showcase-tab" data-tab="evidence">Artigos da Pasta Estudos</button>
+        </div>
+
+        <!-- TAB 1: 3 vs 4 SETS -->
+        <div class="showcase-panel is-active" id="panel-sets">
+          <div class="sets-grid">
+            <div>
+              <div class="sets-chart-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <strong style="font-size:0.95rem;">Curva Estímulo Hipertrófico vs. Fadiga por Série (na mesma sessão)</strong>
+                  <span style="font-size:0.78rem;color:var(--swatch-bronze);">Retornos Decrescentes</span>
+                </div>
+                <svg viewBox="0 0 540 230" width="100%" aria-label="Gráfico comparando estímulo hipertrófico e fadiga acumulada da série 1 até a série 4">
+                  <!-- Grid -->
+                  <line x1="50" y1="30" x2="50" y2="190" stroke="rgba(236,236,236,0.2)" />
+                  <line x1="50" y1="190" x2="510" y2="190" stroke="rgba(236,236,236,0.2)" />
+                  <line x1="50" y1="140" x2="510" y2="140" stroke="rgba(236,236,236,0.08)" stroke-dasharray="4 4" />
+                  <line x1="50" y1="90" x2="510" y2="90" stroke="rgba(236,236,236,0.08)" stroke-dasharray="4 4" />
+                  <line x1="50" y1="40" x2="510" y2="40" stroke="rgba(236,236,236,0.08)" stroke-dasharray="4 4" />
+
+                  <!-- Sweet spot zone around Set 3 -->
+                  <rect x="295" y="25" width="90" height="165" fill="rgba(184,78,49,0.14)" />
+                  <text x="340" y="20" text-anchor="middle" fill="#b84e31" font-size="11" font-weight="600">ZONA ÓTIMA (3ª SÉRIE)</text>
+
+                  <!-- Hypertrophy Stimulus Curve (Logarithmic diminishing returns) -->
+                  <path d="M 90 120 Q 170 72, 220 62 T 340 46 T 465 40" fill="none" stroke="#6c98a3" stroke-width="3.5" />
+                  <!-- Cumulative Fatigue Curve (Exponential rise after set 3) -->
+                  <path d="M 90 172 Q 190 162, 220 154 T 340 126 T 465 56" fill="none" stroke="#b84e31" stroke-width="3.5" stroke-dasharray="6 4" />
+
+                  <!-- Points -->
+                  <circle cx="90" cy="120" r="5" fill="#6c98a3" />
+                  <circle cx="220" cy="62" r="5" fill="#6c98a3" />
+                  <circle cx="340" cy="46" r="6" fill="#ececec" stroke="#6c98a3" stroke-width="2.5" />
+                  <circle cx="465" cy="40" r="5" fill="#6c98a3" />
+
+                  <circle cx="90" cy="172" r="5" fill="#b84e31" />
+                  <circle cx="220" cy="154" r="5" fill="#b84e31" />
+                  <circle cx="340" cy="126" r="6" fill="#ececec" stroke="#b84e31" stroke-width="2.5" />
+                  <circle cx="465" cy="56" r="6" fill="#b84e31" />
+
+                  <!-- X labels -->
+                  <text x="90" y="212" text-anchor="middle" fill="#dbdbdb" font-size="12">Série 1</text>
+                  <text x="220" y="212" text-anchor="middle" fill="#dbdbdb" font-size="12">Série 2</text>
+                  <text x="340" y="212" text-anchor="middle" fill="#b89431" font-size="12" font-weight="700">Série 3</text>
+                  <text x="465" y="212" text-anchor="middle" fill="#dbdbdb" font-size="12">Série 4</text>
+
+                  <!-- Legend -->
+                  <line x1="60" y1="16" x2="84" y2="16" stroke="#6c98a3" stroke-width="3" />
+                  <text x="90" y="20" fill="#dbdbdb" font-size="11">Estímulo Hipertrófico</text>
+                  <line x1="400" y1="16" x2="424" y2="16" stroke="#b84e31" stroke-width="3" stroke-dasharray="5 3" />
+                  <text x="430" y="20" fill="#dbdbdb" font-size="11">Fadiga / Dano</text>
+                </svg>
+              </div>
+
+              <div class="sets-compare">
+                <div class="compare-card compare-card--win">
+                  <h4>3 SÉRIES / EXERCÍCIO (3X/SEM)</h4>
+                  <ul>
+                    <li><strong>11–12 séries por sessão</strong> (teto de alta qualidade)</li>
+                    <li><strong>34 séries semanais</strong> (19 extensão + 15 ventre alto/mín.)</li>
+                    <li>Tensão mecânica máxima nas 3 séries (RIR 0–2 real)</li>
+                    <li>Recuperação completa em <strong>48h</strong> (Seg → Qua → Sex)</li>
+                    <li>Margem para subir para 4 séries no Pico (Sem. 4–9)</li>
+                  </ul>
+                </div>
+                <div class="compare-card">
+                  <h4>4 SÉRIES FIXAS EM TUDO (3X/SEM)</h4>
+                  <ul>
+                    <li><strong>16 séries por sessão</strong> (fadiga central + local alta)</li>
+                    <li><strong>48 séries semanais</strong> (ultrapassa o MRV mesmo avançada)</li>
+                    <li>Queda de carga e recrutamento motor na 4ª série</li>
+                    <li>DMT (dor tardia) arrastada que sabota o treino seguinte</li>
+                    <li>Sem "cartucho" de volume para periodizar o mesociclo</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="sets-points">
+              <div class="sets-point sets-point--brand">
+                <h4>1. Retornos Decrescentes vs. Fadiga Exponencial (SFR)</h4>
+                <p>A 1ª série entrega a maior fração do estímulo hipertrófico; a 2ª e a 3ª somam ganhos robustos com fadiga controlável. Já a 4ª série do mesmo exercício entrega um ganho marginal pequeno, mas eleva drasticamente o dano muscular e a fadiga periférica — piorando a <strong>Relação Estímulo-Fadiga (SFR)</strong>.</p>
+              </div>
+              <div class="sets-point">
+                <h4>2. A Matemática da Frequência 3x/Semana</h4>
+                <p>Estudos de volume-resposta (Schoenfeld / Pelland) mostram que o pico de hipertrofia ocorre ao distribuir o volume semanal em <strong>blocos de 6 a 12 séries efetivas por sessão</strong>. Com 3 séries × 4 exercícios × 3 dias, Natalia já faz <strong>34 séries semanais diretas</strong> — volume de especialização real, sem diluir a intensidade.</p>
+              </div>
+              <div class="sets-point">
+                <h4>3. Alunas com 2+ Anos Geram Muito Mais Fadiga por Série</h4>
+                <p>Diferente de uma iniciante, Natalia tem alta coordenação intramuscular e movimenta cargas absolutas expressivas no Hip Thrust, Búlgaro e Stiff Unilateral. Cada série próxima da falha (RIR 0–1) gera muito mais estresse mecânico e neural — por isso <strong>3 séries verdadeiramente pesadas vencem 4 séries moderadas</strong>.</p>
+              </div>
+              <div class="sets-point sets-point--brand">
+                <h4>4. Quando Usar 4 Séries com a Natalia? (Periodização Inteligente)</h4>
+                <p>Na prática avançada, 4 séries têm lugar sim — mas <strong>não desde a semana 1 e não em todos os exercícios</strong>! Use o seletor de fases acima: nas <strong>Semanas 4–6</strong> adicionamos a 4ª série apenas em <strong>A1, B1 e B3</strong> (37 séries/sem) e nas <strong>Semanas 7–9</strong> em mais 3 alvos (40 séries/sem), seguido pelo Deload na Semana 10.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MESOCYCLE -->
+        <div class="showcase-panel" id="panel-meso">
+          <div class="meso-grid">
+            <div class="meso-card">
+              <span class="meso-card__weeks">SEMANAS 1–3</span>
+              <h4 style="margin:0;">Acumulação Base</h4>
+              <div class="meso-card__sets">34 / sem</div>
+              <p style="margin:0;font-size:0.88rem;color:rgba(219,219,219,0.8);">3 séries por exercício (2 no B4/C2). RIR 2 nos compostos e RIR 1 nos isolados. Ajuste fino de técnica, pelve nivelada e pausa isométrica de 1s.</p>
+            </div>
+            <div class="meso-card">
+              <span class="meso-card__weeks">SEMANAS 4–6</span>
+              <h4 style="margin:0;">Sobrecarga Progressiva</h4>
+              <div class="meso-card__sets">37 / sem</div>
+              <p style="margin:0;font-size:0.88rem;color:rgba(219,219,219,0.8);">+1 série (4ª série) em <strong>A1 Hip Thrust</strong>, <strong>B1 Stiff Unilateral</strong> e <strong>B3 Abdução Cabo</strong>. Dupla progressão agressiva de carga (+2,5% a +5%).</p>
+            </div>
+            <div class="meso-card" style="border-color:var(--swatch-brand);">
+              <span class="meso-card__weeks">SEMANAS 7–9</span>
+              <h4 style="margin:0;">Pico Volumoso 3D</h4>
+              <div class="meso-card__sets">40 / sem</div>
+              <p style="margin:0;font-size:0.88rem;color:rgba(219,219,219,0.8);">+1 série também em <strong>A3 Cabo Diagonal</strong>, <strong>C1 Hip Thrust</strong> e <strong>C4 Abdutora</strong>. RIR 0–1 nas séries finais + 5 parciais na Abdutora.</p>
+            </div>
+            <div class="meso-card">
+              <span class="meso-card__weeks">SEMANA 10</span>
+              <h4 style="margin:0;">Deload Estratégico</h4>
+              <div class="meso-card__sets">~22 / sem</div>
+              <p style="margin:0;font-size:0.88rem;color:rgba(219,219,219,0.8);">Mantém a carga das semanas anteriores, reduz séries em ~40% e trabalha em RIR 3–4 para supercompensação e início do próximo ciclo mais forte.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: WARMUP & NUTRITION -->
+        <div class="showcase-panel" id="panel-warmup">
+          <div class="sets-grid">
+            <div class="sets-points">
+              <div class="sets-point sets-point--brand">
+                <h4>Aquecimento Pré-Treino (4 minutos — antes de A, B e C)</h4>
+                <p>1. Mobilidade de quadril 90/90 switches: <strong>1 × 10 reps lentas</strong>.<br>
+                   2. <strong>Hip Hitch no Step</strong> (elevação pélvica lateral em pé): <strong>1 × 12/lado</strong> — ativa diretamente o glúteo mínimo (Ganderton et al.).<br>
+                   3. <strong>2 séries de aproximação</strong> no 1º exercício do dia: 50% carga × 8 reps + 75% carga × 4 reps.</p>
+              </div>
+              <div class="sets-point">
+                <h4>Regra de Recuperação para 3x/Semana</h4>
+                <p>Mínimo de <strong>48 horas</strong> entre sessões glúteas (Segunda → Quarta → Sexta) e sono de <strong>7h30 a 9h/noite</strong>. Se a dor tardia impedir igualar as cargas da semana anterior, permaneça em 3 séries até a adaptação.</p>
+              </div>
+            </div>
+            <div class="sets-points">
+              <div class="sets-point">
+                <h4>Nutrição para Ganhos Volumosos (Natalia Newton)</h4>
+                <p><strong>Proteína:</strong> 1,6 a 2,2 g/kg/dia divididas em 4 refeições (~25–35 g/refeição).<br>
+                   <strong>Energia:</strong> Para ganhos volumosos visíveis após 2+ anos de treino, superávit controlado de <strong>+200 a +350 kcal/dia</strong> com carboidratos concentrados no pré e pós-treino.</p>
+              </div>
+              <div class="sets-point sets-point--brand">
+                <h4>Creatina &amp; Hidratação</h4>
+                <p><strong>Creatina monohidratada:</strong> 3–5 g/dia contínuos (melhora força de repetição nas séries 2 e 3 e retenção hídrica intramuscular). Água: ~35–45 ml/kg/dia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: EVIDENCE -->
+        <div class="showcase-panel" id="panel-evidence">
+          <div class="evidence-table-wrap">
+            <table class="evidence-table">
+              <thead>
+                <tr>
+                  <th>Estudo Científico</th>
+                  <th>Fonte</th>
+                  <th>Achado Principal</th>
+                  <th>Aplicação no Treino da Natalia</th>
+                </tr>
+              </thead>
+              <tbody id="evidenceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION (Fitlab Minimalist 88ch Accordion) -->
+    <section class="faq theme-light" id="faq">
+      <div class="container">
+        <div class="faq__wrap">
+          <div class="faq__header">
+            <p class="intro__kicker">Dúvidas Técnicas &amp; Metodologia</p>
+            <h2 class="display-l">PERGUNTAS FREQUENTES</h2>
+          </div>
+          <div id="faqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (theme-dark) -->
+  <footer class="footer theme-dark">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <span class="display-m">fitlab: natalia newton</span>
+          <p style="margin:10px 0 0;color:rgba(219,219,219,0.7);max-width:52ch;">
+            Sistema de Hipertrofia Glútea 3D · Volume Máximo + Ventre Alto + Glúteo Mínimo. Arquitetura visual inspirada em fitlab.nl (via REA) e programação baseada em evidências científicas.
+          </p>
+        </div>
+        <div class="footer__actions">
+          <button type="button" class="nav__btn" id="btnPrintPlan">Imprimir Ficha</button>
+          <button type="button" class="nav__btn nav__btn--brand" id="btnExportLogs">Exportar Progresso (JSON)</button>
+          <button type="button" class="nav__btn nav__btn--dark" id="btnResetLogs">Limpar Cargas</button>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Cliente: Natalia Newton (2+ anos de treino regular)</span>
+        <span>Dados salvos localmente no navegador (localStorage)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TECHNICAL EXERCISE MODAL -->
+  <div class="modal" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <h3 id="modalTitle" style="margin:0;font-size:1.35rem;">Exercício</h3>
+          <span id="modalSubtitle" style="font-size:0.85rem;color:var(--swatch-bronze);"></span>
+        </div>
+        <button type="button" class="modal__close" id="modalClose" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal__content">
+        <div class="modal__img-wrap">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div class="modal__grid">
+          <div class="modal__box">
+            <h4>Setup Biomecânico</h4>
+            <p id="modalSetup"></p>
+          </div>
+          <div class="modal__box">
+            <h4>Base Científica</h4>
+            <p id="modalScience"></p>
+          </div>
+          <div class="modal__box">
+            <h4>Execução Passo a Passo</h4>
+            <ul id="modalExecution"></ul>
+          </div>
+          <div class="modal__box">
+            <h4>Erros Comuns a Evitar</h4>
+            <ul id="modalMistakes"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

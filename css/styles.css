@@ -1,0 +1,1510 @@
+@font-face {
+  font-family: 'Mdthermo';
+  src: url('../assets/fonts/MDThermo-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ReplicaLL';
+  src: url('../assets/fonts/ReplicaLL-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   FITLAB.NL EXACT DESIGN TOKENS (Extracted via REA)
+   ============================================================ */
+:root {
+  --swatch-black: #000000;
+  --swatch-black-16: rgba(0, 0, 0, 0.16);
+  --swatch-black-08: rgba(0, 0, 0, 0.08);
+  --swatch-grey: #dbdbdb;
+  --swatch-off-white: #ececec;
+  --swatch-white: #ffffff;
+  --swatch-brand: #b84e31;
+  --swatch-brand-soft: rgba(184, 78, 49, 0.12);
+  --swatch-bronze: #b89431;
+  --swatch-bronze-soft: rgba(184, 148, 49, 0.15);
+  --swatch-teal: #6c98a3;
+  --swatch-teal-soft: rgba(108, 152, 163, 0.16);
+
+  --font-display: 'Mdthermo', 'Courier New', monospace;
+  --font-body: 'ReplicaLL', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  --motion-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-snap: cubic-bezier(0.83, 0, 0.17, 1);
+  --motion-pop: cubic-bezier(0.24, 1.2, 0.36, 1);
+  --motion-fast: 0.18s;
+  --motion-regular: 0.32s;
+  --motion-medium: 0.48s;
+
+  --container-max: 1440px;
+  --container-pad: clamp(16px, 3vw, 48px);
+  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--swatch-black);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--swatch-black);
+  background-color: var(--swatch-grey);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ============================================================
+   PRELOADER (Fitlab Signature Black Splash)
+   ============================================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  transition: opacity 0.65s var(--motion-ease), visibility 0.65s var(--motion-ease);
+}
+
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 6.2rem);
+  line-height: 0.92;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.preloader__sub {
+  font-size: 0.875rem;
+  color: var(--swatch-bronze);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+}
+
+/* ============================================================
+   UTILITY CONTAINERS & THEMES
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--container-pad);
+  padding-right: var(--container-pad);
+}
+
+.theme-dark {
+  background-color: var(--swatch-black);
+  color: var(--swatch-off-white);
+}
+
+.theme-light,
+.theme-base {
+  background-color: var(--swatch-grey);
+  color: var(--swatch-black);
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.6vw, 6.8rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.display-l {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  line-height: 1.02;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.display-m {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  line-height: 0.92;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.display-s {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  line-height: 0.96;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ============================================================
+   STICKY PILL NAVBAR (Fitlab Exact Pattern)
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px var(--container-pad);
+  pointer-events: none;
+}
+
+.nav__content {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav__brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--swatch-off-white);
+  border: 1px solid rgba(236, 236, 236, 0.14);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.nav__brand-word {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.nav__brand-client {
+  font-size: 0.82rem;
+  color: var(--swatch-bronze);
+  letter-spacing: -0.01em;
+}
+
+.nav__pills {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav__btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background var(--motion-fast) var(--motion-ease),
+              color var(--motion-fast) var(--motion-ease),
+              transform var(--motion-fast) var(--motion-ease);
+}
+
+.nav__btn:hover {
+  background: var(--swatch-white);
+  transform: translateY(-1px);
+}
+
+.nav__btn--brand {
+  color: var(--swatch-brand);
+}
+
+.nav__btn--dark {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  border-color: rgba(236, 236, 236, 0.22);
+}
+
+.nav__btn--dark:hover {
+  background: var(--swatch-brand);
+  color: var(--swatch-white);
+}
+
+.dot-arrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   HERO SECTION (theme-dark — Fitlab Exact Silhouette)
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 112px 0 36px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 58% at 72% 38%, rgba(184, 78, 49, 0.32) 0%, rgba(184, 148, 49, 0.12) 38%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(ellipse 52% 48% at 22% 72%, rgba(108, 152, 163, 0.16) 0%, rgba(0, 0, 0, 0) 70%),
+    var(--swatch-black);
+}
+
+.hero__grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(236, 236, 236, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 45%, black 15%, transparent 72%);
+  pointer-events: none;
+}
+
+.hero__center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 0 40px;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-size: 0.92rem;
+  color: var(--swatch-off-white);
+}
+
+.hero__badge-star {
+  color: var(--swatch-bronze);
+  font-size: 1rem;
+}
+
+.hero__badge-score {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+}
+
+.hero__title {
+  color: var(--swatch-off-white);
+  max-width: 14ch;
+  margin-bottom: 20px;
+}
+
+.hero__subtitle {
+  max-width: 58ch;
+  color: rgba(219, 219, 219, 0.82);
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  margin: 0 0 32px;
+}
+
+/* Fitlab signature circular-outlined CTA button */
+.fitlab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--swatch-off-white);
+  padding: 6px 6px 6px 0;
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+
+.fitlab-btn--dark {
+  color: var(--swatch-black);
+}
+
+.fitlab-btn__circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  outline: 1px solid var(--swatch-off-white);
+  outline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--motion-regular) var(--motion-pop),
+              background var(--motion-fast) var(--motion-ease),
+              outline-color var(--motion-fast) var(--motion-ease);
+}
+
+.fitlab-btn--dark .fitlab-btn__circle {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  outline-color: var(--swatch-black);
+}
+
+.fitlab-btn:hover .fitlab-btn__circle {
+  transform: scale(1.08);
+  background: var(--swatch-brand);
+  color: var(--swatch-white);
+  outline-color: var(--swatch-brand);
+}
+
+.hero__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero__preview-card {
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  border: 1px solid rgba(236, 236, 236, 0.25);
+  background: rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+
+.hero__preview-card:hover {
+  border-color: var(--swatch-brand);
+}
+
+.hero__preview-thumb {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  background: var(--swatch-white);
+}
+
+.hero__preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--swatch-off-white);
+}
+
+.hero__sessions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.session-pill {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(236, 236, 236, 0.25);
+  background: rgba(236, 236, 236, 0.08);
+  color: var(--swatch-off-white);
+  font-size: 0.86rem;
+  transition: background var(--motion-fast) var(--motion-ease),
+              border-color var(--motion-fast) var(--motion-ease);
+}
+
+.session-pill:hover {
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  border-color: var(--swatch-off-white);
+}
+
+/* ============================================================
+   INTRO SECTION — CLIENT DOSSIER (NATALIA NEWTON)
+   ============================================================ */
+.intro {
+  padding: clamp(64px, 8vw, 120px) 0;
+  border-bottom: 1px solid var(--swatch-black-16);
+}
+
+.intro__top {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.intro__kicker {
+  font-size: 0.92rem;
+  color: var(--swatch-brand);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.intro__lead {
+  font-size: clamp(1.65rem, 3.1vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0;
+  font-weight: 400;
+}
+
+.intro__bio {
+  font-size: 1.02rem;
+  color: rgba(0, 0, 0, 0.78);
+  margin: 0 0 24px;
+  max-width: 52ch;
+}
+
+.client-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.client-stat {
+  background: var(--swatch-off-white);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 142px;
+}
+
+.client-stat__label {
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.client-stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+  line-height: 0.95;
+  margin: 12px 0 6px;
+}
+
+.client-stat__sub {
+  font-size: 0.84rem;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.client-stat--accent {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+}
+
+.client-stat--accent .client-stat__label,
+.client-stat--accent .client-stat__sub {
+  color: rgba(236, 236, 236, 0.72);
+}
+
+.client-stat--accent .client-stat__value {
+  color: var(--swatch-brand);
+}
+
+/* ============================================================
+   TRAINING HUB (INTERACTIVE WORKOUTS A / B / C)
+   ============================================================ */
+.training {
+  padding: clamp(64px, 8vw, 112px) 0;
+  background: var(--swatch-grey);
+}
+
+.training__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.phase-bar {
+  background: var(--swatch-off-white);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--swatch-brand);
+}
+
+.phase-bar__info strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.phase-bar__info span {
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.68);
+}
+
+.phase-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.phase-pill {
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--swatch-grey);
+  color: var(--swatch-black);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all var(--motion-fast) var(--motion-ease);
+}
+
+.phase-pill.is-active {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+}
+
+/* Session Tabs + Live Status Bar */
+.session-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.session-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.session-tab {
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all var(--motion-fast) var(--motion-ease);
+}
+
+.session-tab:hover {
+  border-color: var(--swatch-black);
+}
+
+.session-tab.is-active {
+  background: var(--swatch-brand);
+  color: var(--swatch-white);
+}
+
+/* Rest Timer Widget */
+.timer-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.timer-widget__display {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  min-width: 62px;
+  text-align: center;
+  color: var(--swatch-bronze);
+}
+
+.timer-widget__btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(236, 236, 236, 0.14);
+  color: var(--swatch-off-white);
+  font-size: 0.78rem;
+  transition: background var(--motion-fast) var(--motion-ease);
+}
+
+.timer-widget__btn:hover,
+.timer-widget__btn.is-running {
+  background: var(--swatch-brand);
+}
+
+/* Session Progress Banner */
+.session-summary {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.session-summary__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  line-height: 1;
+  margin: 0 0 6px;
+}
+
+.session-summary__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(219, 219, 219, 0.78);
+}
+
+.progress-track {
+  height: 8px;
+  background: rgba(236, 236, 236, 0.18);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--swatch-brand);
+  width: 0%;
+  transition: width 0.35s var(--motion-ease);
+}
+
+.session-summary__stats {
+  display: flex;
+  gap: 20px;
+  text-align: right;
+}
+
+.session-summary__metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--swatch-bronze);
+}
+
+.session-summary__metric span {
+  font-size: 0.78rem;
+  color: rgba(219, 219, 219, 0.7);
+}
+
+/* Exercise Cards Grid */
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exercise-card {
+  background: var(--swatch-off-white);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+
+.exercise-card:hover {
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+.exercise-card__media {
+  position: relative;
+  background: var(--swatch-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.exercise-card__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 235px;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform var(--motion-regular) var(--motion-ease);
+}
+
+.exercise-card__media:hover img {
+  transform: scale(1.03);
+}
+
+.exercise-card__order {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  padding: 5px 10px;
+  line-height: 1;
+}
+
+.exercise-card__zoom {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.78);
+  color: var(--swatch-off-white);
+  font-size: 0.75rem;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.exercise-card__body {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exercise-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.exercise-card__tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--swatch-grey);
+  color: var(--swatch-black);
+}
+
+.tag--brand {
+  background: var(--swatch-brand);
+  color: var(--swatch-white);
+}
+
+.tag--teal {
+  background: var(--swatch-teal);
+  color: var(--swatch-white);
+}
+
+.tag--bronze {
+  background: var(--swatch-bronze);
+  color: var(--swatch-black);
+}
+
+.exercise-card__name {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  margin: 0 0 4px;
+  letter-spacing: -0.03em;
+}
+
+.exercise-card__en {
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.56);
+  margin: 0;
+}
+
+.exercise-card__specs {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--swatch-grey);
+  padding: 10px 14px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 68px;
+}
+
+.spec-item span {
+  font-size: 0.72rem;
+  color: rgba(0, 0, 0, 0.58);
+}
+
+.spec-item strong {
+  font-size: 0.94rem;
+}
+
+.exercise-card__cue {
+  margin: 0;
+  font-size: 0.92rem;
+  color: rgba(0, 0, 0, 0.8);
+  padding-left: 12px;
+  border-left: 2px solid var(--swatch-brand);
+}
+
+/* Set Logger Table */
+.set-logger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  background: var(--swatch-grey);
+  padding: 7px 10px;
+  transition: background var(--motion-fast) var(--motion-ease);
+}
+
+.set-row.is-done {
+  background: rgba(184, 78, 49, 0.14);
+}
+
+.set-row__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.set-row__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--swatch-white);
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.set-row__input-wrap span {
+  font-size: 0.74rem;
+  color: rgba(0, 0, 0, 0.52);
+}
+
+.set-row__input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+}
+
+.set-row__check {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--swatch-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: all var(--motion-fast) var(--motion-ease);
+  justify-self: end;
+}
+
+.set-row.is-done .set-row__check {
+  background: var(--swatch-brand);
+  border-color: var(--swatch-brand);
+  color: var(--swatch-white);
+}
+
+.exercise-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exercise-card__ref {
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.text-action {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--swatch-brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.text-action:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   THREE PILLARS SECTION (Fitlab 5/4 Block Aesthetic)
+   ============================================================ */
+.pillars {
+  padding: clamp(64px, 8vw, 120px) 0;
+  background: var(--swatch-grey);
+  border-top: 1px solid var(--swatch-black-16);
+}
+
+.pillars__header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pillar-card {
+  background: var(--swatch-off-white);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 380px;
+  position: relative;
+  transition: background var(--motion-regular) var(--motion-ease),
+              color var(--motion-regular) var(--motion-ease);
+}
+
+.pillar-card:hover {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+}
+
+.pillar-card__index {
+  font-size: 0.85rem;
+  color: var(--swatch-brand);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.pillar-card__title {
+  margin-bottom: 16px;
+}
+
+.pillar-card__metric {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  line-height: 0.95;
+  color: var(--swatch-brand);
+  margin: 18px 0 12px;
+}
+
+.pillar-card:hover .pillar-card__metric {
+  color: var(--swatch-bronze);
+}
+
+.pillar-card__text {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  opacity: 0.84;
+  margin: 0;
+}
+
+.pillar-card__source {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid currentColor;
+  border-top-color: rgba(128, 128, 128, 0.3);
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+
+/* ============================================================
+   SCIENCE & 3 vs 4 SETS SHOWCASE (Fitlab App Tabs Pattern)
+   ============================================================ */
+.showcase {
+  padding: clamp(64px, 8vw, 120px) 0;
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+}
+
+.showcase__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.showcase__tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.showcase-tab {
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(236, 236, 236, 0.1);
+  color: var(--swatch-off-white);
+  font-size: 0.9rem;
+  transition: all var(--motion-fast) var(--motion-ease);
+}
+
+.showcase-tab.is-active {
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  font-weight: 600;
+}
+
+.showcase-panel {
+  display: none;
+  background: #0f0f0f;
+  border: 1px solid rgba(236, 236, 236, 0.14);
+  padding: clamp(24px, 3.5vw, 44px);
+}
+
+.showcase-panel.is-active {
+  display: block;
+}
+
+/* 3 vs 4 Sets Visual Grid */
+.sets-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.sets-chart-box {
+  background: #060606;
+  border: 1px solid rgba(236, 236, 236, 0.12);
+  padding: 24px;
+}
+
+.sets-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.compare-card {
+  padding: 18px;
+  border: 1px solid rgba(236, 236, 236, 0.14);
+  background: rgba(236, 236, 236, 0.04);
+}
+
+.compare-card--win {
+  border-color: var(--swatch-brand);
+  background: rgba(184, 78, 49, 0.12);
+}
+
+.compare-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0 0 10px;
+  line-height: 1;
+}
+
+.compare-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(236, 236, 236, 0.85);
+}
+
+.sets-points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sets-point {
+  padding: 16px 18px;
+  background: rgba(236, 236, 236, 0.05);
+  border-left: 3px solid var(--swatch-bronze);
+}
+
+.sets-point h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--swatch-off-white);
+}
+
+.sets-point p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(219, 219, 219, 0.82);
+}
+
+.sets-point--brand {
+  border-left-color: var(--swatch-brand);
+}
+
+/* Periodization Cards */
+.meso-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.meso-card {
+  background: rgba(236, 236, 236, 0.05);
+  border: 1px solid rgba(236, 236, 236, 0.12);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meso-card__weeks {
+  font-family: var(--font-display);
+  color: var(--swatch-bronze);
+  font-size: 1.2rem;
+}
+
+.meso-card__sets {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--swatch-brand);
+  line-height: 1;
+}
+
+/* Evidence Table */
+.evidence-table-wrap {
+  overflow-x: auto;
+}
+
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.evidence-table th,
+.evidence-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(236, 236, 236, 0.12);
+  vertical-align: top;
+}
+
+.evidence-table th {
+  color: var(--swatch-bronze);
+  font-weight: 600;
+}
+
+/* ============================================================
+   FAQ SECTION (Fitlab Centered 88ch Accordion)
+   ============================================================ */
+.faq {
+  padding: clamp(64px, 8vw, 120px) 0;
+  background: var(--swatch-grey);
+}
+
+.faq__wrap {
+  max-width: 88ch;
+  margin: 0 auto;
+}
+
+.faq__header {
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  border-top: 1px solid var(--swatch-black-16);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid var(--swatch-black-16);
+}
+
+.faq-item__btn {
+  width: 100%;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+
+.faq-item__icon {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--swatch-brand);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.faq-item.is-open .faq-item__icon {
+  transform: rotate(45deg);
+}
+
+.faq-item__body {
+  display: none;
+  padding: 0 0 22px;
+  color: rgba(0, 0, 0, 0.78);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.faq-item.is-open .faq-item__body {
+  display: block;
+}
+
+/* ============================================================
+   FOOTER (theme-dark)
+   ============================================================ */
+.footer {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  padding: 64px 0 36px;
+}
+
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(236, 236, 236, 0.16);
+}
+
+.footer__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  font-size: 0.84rem;
+  color: rgba(219, 219, 219, 0.6);
+}
+
+/* ============================================================
+   EXERCISE TECHNICAL MODAL
+   ============================================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.is-open {
+  display: flex;
+}
+
+.modal__dialog {
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal__header {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  padding: 20px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.modal__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--swatch-off-white);
+  color: var(--swatch-black);
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__close:hover {
+  background: var(--swatch-brand);
+  color: var(--swatch-white);
+}
+
+.modal__content {
+  padding: 26px;
+}
+
+.modal__img-wrap {
+  background: var(--swatch-white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.modal__img-wrap img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.modal__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.modal__box {
+  background: var(--swatch-grey);
+  padding: 18px;
+}
+
+.modal__box h4 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--swatch-brand);
+}
+
+.modal__box p,
+.modal__box ul {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.modal__box ul {
+  padding-left: 18px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .intro__top,
+  .pillars__header,
+  .sets-grid {
+    grid-template-columns: 1fr;
+  }
+  .client-strip,
+  .meso-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pillars__grid {
+    grid-template-columns: 1fr;
+  }
+  .exercise-card {
+    grid-template-columns: 1fr;
+  }
+  .exercise-card__media {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .session-summary {
+    grid-template-columns: 1fr;
+  }
+  .session-summary__stats {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav__pills .nav__btn--hide-sm {
+    display: none;
+  }
+  .client-strip,
+  .meso-grid,
+  .sets-compare,
+  .modal__grid {
+    grid-template-columns: 1fr;
+  }
+  .set-row {
+    grid-template-columns: 60px 1fr 1fr 38px;
+  }
+}
+
+@media print {
+  .preloader, .nav, .timer-widget, .phase-pills, .footer__actions, .modal {
+    display: none !important;
+  }
+  body { background: #fff; }
+  .hero { min-height: auto; padding: 24px 0; }
+}
