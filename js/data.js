@@ -29,7 +29,7 @@ window.FITLAB_DATA = {
     },
     {
       id: "peak",
-      label: "Sem. 7–9 · Pico Volumoso",
+      label: "Sem. 7–9 · Pico",
       title: "Fase 3 — Pico de Volume Controlado (Semanas 7 a 9)",
       desc: "Pico para aluna avançada (>2 anos): +1 série também em A3 (Diagonal Cabo), C1 (Hip Thrust) e C4 (Abdutora Neutra) — 40 séries/sem.",
       rirCompound: "RIR 0–1",

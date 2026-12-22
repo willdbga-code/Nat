@@ -213,11 +213,11 @@
           <div class="set-row ${log.done ? "is-done" : ""}" data-log-key="${key}">
             <span class="set-row__label">Série ${i + 1}${i === 3 ? " ★" : ""}</span>
             <label class="set-row__input-wrap">
-              <input type="number" step="0.5" min="0" class="set-row__input" data-field="kg" value="${log.kg}" placeholder="0">
+              <input type="number" inputmode="decimal" step="0.5" min="0" class="set-row__input" data-field="kg" value="${log.kg}" placeholder="0">
               <span>kg</span>
             </label>
             <label class="set-row__input-wrap">
-              <input type="number" step="1" min="0" class="set-row__input" data-field="reps" value="${log.reps}" placeholder="${item.reps.split('/')[0]}">
+              <input type="number" inputmode="numeric" step="1" min="0" class="set-row__input" data-field="reps" value="${log.reps}" placeholder="${item.reps.split('/')[0]}">
               <span>reps</span>
             </label>
             <button type="button" class="set-row__check" data-toggle-done="${key}" data-rest="${item.restSec}" aria-label="Marcar série concluída">
@@ -306,30 +306,83 @@
     clearInterval(timerInterval);
     timerSeconds = seconds;
     const display = document.getElementById("timerDisplay");
-    if (display) display.textContent = formatTime(timerSeconds);
+    const floatBar = document.getElementById("floatingTimer");
+    const floatDisp = document.getElementById("floatingTimerDisplay");
+    const formatted = formatTime(timerSeconds);
+    if (display) display.textContent = formatted;
+    if (floatDisp) floatDisp.textContent = formatted;
+    if (floatBar) floatBar.classList.add("is-visible");
+
     timerInterval = setInterval(() => {
       timerSeconds--;
       if (timerSeconds <= 0) {
         clearInterval(timerInterval);
         if (display) display.textContent = "PRONTO";
+        if (floatDisp) floatDisp.textContent = "PRONTO";
+        setTimeout(() => {
+          if (timerSeconds <= 0 && floatBar) floatBar.classList.remove("is-visible");
+        }, 4000);
         return;
       }
-      if (display) display.textContent = formatTime(timerSeconds);
+      const next = formatTime(timerSeconds);
+      if (display) display.textContent = next;
+      if (floatDisp) floatDisp.textContent = next;
     }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    timerSeconds = 0;
+    const display = document.getElementById("timerDisplay");
+    const floatBar = document.getElementById("floatingTimer");
+    if (display) display.textContent = "00:00";
+    if (floatBar) floatBar.classList.remove("is-visible");
   }
 
   function initTimerButtons() {
     document.querySelectorAll("[data-timer]").forEach(btn => {
       btn.addEventListener("click", () => {
         const val = parseInt(btn.dataset.timer, 10);
-        if (val === 0) {
-          clearInterval(timerInterval);
-          timerSeconds = 0;
-          document.getElementById("timerDisplay").textContent = "00:00";
-        } else {
-          startTimer(val);
-        }
+        if (val === 0) stopTimer();
+        else startTimer(val);
       });
+    });
+    const floatStop = document.getElementById("floatingTimerStop");
+    if (floatStop) floatStop.addEventListener("click", stopTimer);
+  }
+
+  function initMobileMenu() {
+    const btn = document.getElementById("mobileMenuBtn");
+    const closeBtn = document.getElementById("mobileMenuClose");
+    const drawer = document.getElementById("mobileDrawer");
+    if (!btn || !drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      btn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      btn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    btn.addEventListener("click", () => {
+      if (drawer.classList.contains("is-open")) closeDrawer();
+      else openDrawer();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", e => {
+      if (e.target === drawer) closeDrawer();
+    });
+    drawer.querySelectorAll("[data-drawer-link]").forEach(el => {
+      el.addEventListener("click", closeDrawer);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) closeDrawer();
     });
   }
 
@@ -476,6 +529,7 @@
     renderEvidence();
     renderFaqs();
     initQuickJump();
+    initMobileMenu();
     initFooterTools();
     bindModalTriggers(document);
 

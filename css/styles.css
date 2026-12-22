@@ -1455,6 +1455,152 @@ button {
   padding-left: 18px;
 }
 
+/* Smooth anchor offsets so fixed nav never overlaps titles */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.nav__menu-trigger {
+  display: none;
+}
+
+/* Mobile Slide-Down Drawer (Fitlab Aesthetic) */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--motion-regular) var(--motion-ease),
+              visibility var(--motion-regular) var(--motion-ease);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-drawer__inner {
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  padding: 20px 20px 28px;
+  border-bottom: 1px solid rgba(236, 236, 236, 0.16);
+  transform: translateY(-16px);
+  transition: transform var(--motion-regular) var(--motion-ease);
+}
+
+.mobile-drawer.is-open .mobile-drawer__inner {
+  transform: translateY(0);
+}
+
+.mobile-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(236, 236, 236, 0.12);
+}
+
+.mobile-drawer__links {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4px;
+  font-size: 1.15rem;
+  border-bottom: 1px solid rgba(236, 236, 236, 0.08);
+}
+
+.mobile-drawer__link--brand {
+  color: var(--swatch-brand);
+  font-weight: 600;
+}
+
+.mobile-drawer__quick {
+  margin-top: 16px;
+}
+
+.mobile-drawer__label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--swatch-bronze);
+  margin-bottom: 10px;
+}
+
+.mobile-drawer__quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mobile-drawer__quick-grid .session-pill {
+  text-align: center;
+  width: 100%;
+  padding: 11px 10px;
+}
+
+/* Floating Rest Timer Pill (appears when counting down) */
+.floating-timer {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translate(-50%, calc(100% + 36px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 250;
+  background: var(--swatch-black);
+  color: var(--swatch-off-white);
+  border: 1px solid var(--swatch-brand);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform var(--motion-regular) var(--motion-ease),
+              opacity var(--motion-regular) var(--motion-ease),
+              visibility var(--motion-regular) var(--motion-ease);
+}
+
+.floating-timer.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.floating-timer span {
+  font-size: 0.78rem;
+  color: rgba(219, 219, 219, 0.75);
+}
+
+.floating-timer strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--swatch-bronze);
+  min-width: 66px;
+  text-align: center;
+}
+
+.floating-timer button {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--swatch-brand);
+  color: var(--swatch-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
@@ -1486,18 +1632,359 @@ button {
   }
 }
 
-@media (max-width: 640px) {
-  .nav__pills .nav__btn--hide-sm {
+@media (max-width: 768px) {
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  .nav {
+    padding: 12px 14px;
+  }
+
+  .nav__content {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .nav__brand {
+    padding: 8px 13px;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .nav__brand-word {
+    font-size: 1.12rem;
+  }
+
+  .nav__brand-client {
+    font-size: 0.78rem;
+  }
+
+  .nav__pills {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .nav__btn {
+    height: 38px;
+    padding: 0 13px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .nav__btn--hide-md,
+  .nav__btn--hide-sm {
     display: none;
   }
-  .client-strip,
-  .meso-grid,
+
+  .nav__menu-trigger {
+    display: inline-flex;
+  }
+
+  /* Hero mobile composition */
+  .hero {
+    min-height: 100svh;
+    padding: 84px 0 28px;
+  }
+
+  .hero__center {
+    padding: 12px 0 28px;
+  }
+
+  .hero__badge {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(236, 236, 236, 0.08);
+    border: 1px solid rgba(236, 236, 236, 0.14);
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+  }
+
+  .hero__badge-score {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .hero__title {
+    font-size: clamp(2.15rem, 10.5vw, 3.3rem);
+    margin-bottom: 14px;
+  }
+
+  .hero__subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .hero__bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero__preview-card {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 10px;
+  }
+
+  .hero__preview-thumb {
+    width: 108px;
+    height: 70px;
+    flex-shrink: 0;
+  }
+
+  .hero__preview-meta {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+  }
+
+  .hero__sessions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .session-pill {
+    text-align: center;
+    padding: 11px 14px;
+    font-size: 0.84rem;
+  }
+
+  /* Intro */
+  .intro {
+    padding: 52px 0;
+  }
+
+  .intro__top {
+    margin-bottom: 32px;
+    gap: 20px;
+  }
+
+  .client-stat {
+    min-height: 118px;
+    padding: 18px 16px;
+  }
+
+  /* Training Hub mobile */
+  .training {
+    padding: 52px 0;
+  }
+
+  .training__header {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .timer-widget {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .timer-widget__display {
+    font-size: 1.05rem;
+    min-width: 52px;
+  }
+
+  .timer-widget__btn {
+    padding: 8px 9px;
+    font-size: 0.76rem;
+    min-height: 36px;
+  }
+
+  .phase-bar {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .phase-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .phase-pill {
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+
+  .session-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .session-tab {
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 0.84rem;
+  }
+
+  .session-summary {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .session-summary__stats {
+    gap: 24px;
+  }
+
+  /* Exercise cards mobile */
+  .exercise-card__media img {
+    min-height: 190px;
+    max-height: 230px;
+    padding: 8px;
+  }
+
+  .exercise-card__body {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .exercise-card__top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exercise-card__specs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 8px;
+    padding: 12px;
+  }
+
+  .spec-item {
+    min-width: 0;
+  }
+
+  /* Set logger touch-friendly & iOS zoom-proof (16px font!) */
+  .set-row {
+    grid-template-columns: 58px 1fr 1fr 44px;
+    gap: 6px;
+    padding: 8px;
+    min-height: 48px;
+  }
+
+  .set-row__label {
+    font-size: 0.78rem;
+  }
+
+  .set-row__input-wrap {
+    padding: 6px 8px;
+    min-height: 40px;
+  }
+
+  .set-row__input {
+    font-size: 16px;
+  }
+
+  .set-row__check {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  /* Pillars & Showcase */
+  .pillars,
+  .showcase,
+  .faq {
+    padding: 52px 0;
+  }
+
+  .pillar-card {
+    min-height: auto;
+    padding: 26px 20px;
+  }
+
+  .showcase__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .showcase-tab {
+    text-align: center;
+    padding: 11px 10px;
+    font-size: 0.82rem;
+  }
+
+  .showcase-panel {
+    padding: 18px 16px;
+  }
+
+  .sets-chart-box {
+    padding: 14px;
+  }
+
   .sets-compare,
-  .modal__grid {
+  .meso-grid {
     grid-template-columns: 1fr;
   }
-  .set-row {
-    grid-template-columns: 60px 1fr 1fr 38px;
+
+  /* Fullscreen-friendly Modal on Mobile */
+  .modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal__dialog {
+    max-height: 94dvh;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .modal__header {
+    padding: 16px 18px;
+  }
+
+  .modal__content {
+    padding: 18px;
+  }
+
+  .modal__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 48px 0 80px;
+  }
+
+  .footer__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .footer__actions .nav__btn {
+    width: 100%;
+    justify-content: center;
+    height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav__brand-client {
+    display: none;
+  }
+
+  .client-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-widget > span:first-child {
+    display: none;
   }
 }
 

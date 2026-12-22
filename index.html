@@ -14,7 +14,7 @@
     <h2 class="preloader__title">WHERE PROGRESS<br>FEELS PERSONAL</h2>
   </div>
 
-  <!-- FLOATING PILL NAVIGATION (Fitlab Pattern) -->
+  <!-- FLOATING PILL NAVIGATION (Fitlab Pattern + Mobile Menu Drawer) -->
   <header class="nav">
     <nav class="nav__content" aria-label="Navegação principal">
       <a href="#top" class="nav__brand">
@@ -23,12 +23,40 @@
       </a>
       <div class="nav__pills">
         <a href="#treinos" class="nav__btn">Treinos <span class="dot-arrow">↓</span></a>
-        <a href="#pilares" class="nav__btn nav__btn--hide-sm">Pilares <span class="dot-arrow">→</span></a>
-        <a href="#ciencia" class="nav__btn nav__btn--brand">3 vs 4 Séries <span class="dot-arrow">→</span></a>
-        <a href="#faq" class="nav__btn nav__btn--dark">FAQ</a>
+        <a href="#pilares" class="nav__btn nav__btn--hide-md">Pilares <span class="dot-arrow">→</span></a>
+        <a href="#ciencia" class="nav__btn nav__btn--brand nav__btn--hide-sm">3 vs 4 Séries <span class="dot-arrow">→</span></a>
+        <a href="#faq" class="nav__btn nav__btn--dark nav__btn--hide-sm">FAQ</a>
+        <button type="button" class="nav__btn nav__btn--dark nav__menu-trigger" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+          Menu <span class="dot-arrow">≡</span>
+        </button>
       </div>
     </nav>
   </header>
+
+  <!-- MOBILE SLIDE-DOWN MENU DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__head">
+        <span class="nav__brand-word">fitlab: natalia</span>
+        <button type="button" class="modal__close" id="mobileMenuClose" aria-label="Fechar menu">×</button>
+      </div>
+      <div class="mobile-drawer__links">
+        <a href="#treinos" class="mobile-drawer__link" data-drawer-link>Planilha de Treinos <span>↓</span></a>
+        <a href="#pilares" class="mobile-drawer__link" data-drawer-link>Os 3 Pilares <span>→</span></a>
+        <a href="#ciencia" class="mobile-drawer__link mobile-drawer__link--brand" data-drawer-link>Por que 3 vs 4 Séries <span>→</span></a>
+        <a href="#faq" class="mobile-drawer__link" data-drawer-link>Perguntas Frequentes <span>→</span></a>
+      </div>
+      <div class="mobile-drawer__quick">
+        <span class="mobile-drawer__label">Atalho rápido do dia</span>
+        <div class="mobile-drawer__quick-grid">
+          <button type="button" class="session-pill" data-jump-workout="A" data-drawer-link>Treino A · Seg</button>
+          <button type="button" class="session-pill" data-jump-workout="B" data-drawer-link>Treino B · Qua</button>
+          <button type="button" class="session-pill" data-jump-workout="C" data-drawer-link>Treino C · Sex</button>
+          <button type="button" class="session-pill" data-jump-workout="ALL" data-drawer-link>8 Exercícios</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main id="top">
     <!-- HERO SECTION (theme-dark — Fitlab Exact Composition) -->
@@ -473,6 +501,13 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- FLOATING REST TIMER BAR (Mobile convenience while scrolling) -->
+  <div class="floating-timer" id="floatingTimer" aria-live="polite">
+    <span>Descanso</span>
+    <strong id="floatingTimerDisplay">00:00</strong>
+    <button type="button" id="floatingTimerStop" aria-label="Parar descanso">Parar</button>
   </div>
 
   <script src="js/data.js"></script>
